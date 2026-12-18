@@ -1,0 +1,3 @@
+hello my is Prathvi 
+i am learning python file reading
+I also learned reading, writing and appending.

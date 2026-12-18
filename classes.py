@@ -137,3 +137,161 @@ class child(parent):
 obj = child()      
 obj.house()
 obj.car()
+
+
+
+
+# Add __init__ method in class
+# 
+
+class Parent:
+
+    def __init__(self, name):
+        self.name = name
+        print("Parent constructor called")
+
+
+class Child(Parent):
+
+    def __init__(self, name, age):
+        self.age = age
+        super().__init__(name)
+        print("Child constructor called")
+
+
+obj = Child("Prathvi", 28)
+
+print(obj.name)
+print(obj.age)
+
+# What is super()?
+# super() allows the Child class to access methods of its Parent class.
+# if we no use super ;- Because we did not call the Parent's __init__() method. So self.name was never initialized.
+
+# - Parent has an __init__() method.
+# - It stores the name.
+# - Child inherits from Parent.
+# - Child has its own __init__().
+# - self.age = age stores the child's age.
+# - super().__init__(name) calls the Parent class constructor.
+
+
+# Polymorphism in Python
+
+# In simple words, the same method name can perform different tasks depending on the object.
+
+# Let's understand with simple examples.
+
+class a:
+   def start(self):
+      print("car is start")
+
+
+class b:
+   def start(self):
+      print("bike is start")
+
+
+
+car = a() 
+bike =b()
+
+car.start()
+bike.start()
+
+
+
+
+# Encapsulation method 
+
+class person:
+   def __init__(self,name,age):
+      self.name = name
+      self.__age = age 
+
+#    for using the age in when it is Private Property value 
+   
+   def get__age(self):
+      return self.__age
+
+p= person("prathvi",25)      
+print(p.name) 
+print(p.get__age())
+
+
+
+
+class personData:
+   def __init__(self,name,address):
+      self.name = name
+      self.__address = address
+
+   def get__address(self):
+      return self.__address
+
+
+   def set__address(self,adress):
+      if adress != "sch no 71":
+       self.__address = adress
+
+      else:
+         print("Adress is not change")
+
+
+
+p2=personData("parth" ,"sch no 71")
+print(p2.name)
+print(p2.get__address())
+
+p2.set__address("sch no 54")
+print(p2.get__address())
+
+ 
+
+# INNER CLASSES 
+# 
+# 
+class Company:
+
+    def __init__(self, company_name):
+        self.company_name = company_name
+
+    class Employee:
+
+        def __init__(self, employee_name, salary):
+            self.employee_name = employee_name
+            self.salary = salary
+
+        def show_details(self):
+            print("Employee:", self.employee_name)
+            print("Salary:", self.salary)
+
+
+company = Company("Google")
+
+emp = Company.Employee("Prathvi", 50000)
+
+print(company.company_name)
+emp.show_details()
+
+
+# Accessing outer class from inner class
+
+
+class outer:
+    def __init__(self,name):
+      self.name = name
+
+    class inner:
+   
+     def __init__(self,outer):
+      self.outer = outer
+
+     def display (self):
+      print(self.outer.name)
+
+
+obj = outer("aarav")
+obj1 = outer.inner(obj)
+obj1.display()
+
